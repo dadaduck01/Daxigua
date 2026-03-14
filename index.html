@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>合成大夕瓜</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header card">
+        <h1>合成大夕瓜</h1>
+        <p>拖动鼠标选择位置，点击释放，合成更大的角色</p>
+      </header>
+
+      <section class="layout">
+        <aside class="panel card">
+          <div class="metric">
+            <span>当前分数</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="metric">
+            <span>最高分</span>
+            <strong id="best">0</strong>
+          </div>
+
+          <div class="next-block">
+            <span>下一个素材</span>
+            <div class="next-preview" id="nextPreview"></div>
+            <div class="next-name" id="nextName">-</div>
+          </div>
+
+          <div class="order-block">
+            <span>合成顺序</span>
+            <div class="order-list" id="mergeOrder"></div>
+          </div>
+
+          <div class="action-row">
+            <button id="pauseBtn" class="btn">暂停</button>
+            <button id="restartBtn" class="btn">重新开始</button>
+          </div>
+          <p class="hint">
+            相同素材碰撞会升级。超过红色警戒线并持续一段时间会结束游戏。
+          </p>
+        </aside>
+
+        <section class="game-wrap card">
+          <canvas id="gameCanvas" width="420" height="680"></canvas>
+        </section>
+      </section>
+    </main>
+
+    <div class="overlay hidden" id="gameOverOverlay">
+      <div class="dialog card">
+        <h2>游戏结束</h2>
+        <p>本局得分：<strong id="finalScore">0</strong></p>
+        <p>最高分：<strong id="finalBest">0</strong></p>
+        <button id="playAgainBtn" class="btn">再来一局</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="pauseOverlay">
+      <div class="dialog card pause-dialog">
+        <h2>已暂停</h2>
+        <p>点击“继续”或按空格键恢复游戏</p>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
